@@ -191,7 +191,7 @@
   </div>
   <div class="chips">
     <span class="chip">网页 + 命令行 + MCP 进程</span>
-    <span class="chip">公网已上线：8.134.98.200:443（开机自启）</span>
+    <span class="chip">公网已上线：8.134.98.200:8088/campus/（开机自启）</span>
     <span class="chip">模型可替换：DeepSeek / 任意 OpenAI 兼容接口</span>
   </div>
 </section>
@@ -372,9 +372,10 @@
     <tr><td>v0.1</td><td>10-26 ～ 11-01</td><td>痛点调研、数据表设计、课表解析（CSV/JSON/周次表达式）</td></tr>
     <tr><td>v0.2</td><td>11-02 ～ 11-05</td><td>16 个工具、MCP 服务与客户端、Agent 对话循环、BM25 检索、长期记忆</td></tr>
     <tr><td>v0.3</td><td>11-06 ～ 11-07</td><td>单页前端、注册登录、教务导入课表与成绩、语音</td></tr>
-    <tr><td>v1.0</td><td>11-08</td><td>17 项单元测试、示例课表、公网部署 + 开机自启</td></tr>
+    <tr><td>v1.0</td><td>11-08</td><td>16 项单元测试、示例课表、公网部署 + 开机自启</td></tr>
+    <tr><td>冲刺</td><td>11-23 ～ 12-06</td><td>测试体系化、安全验证、50 并发冒烟、semver 发布 v1.0.0 / v1.1.0-alpha</td></tr>
   </table>
-  <p style="margin-top:12px">质量保障：<b>17 项单元测试</b>覆盖周次换算、提醒窗口、导入回写、多用户隔离、HTTP 对话、成绩分析等；部署用 systemd（Restart=always），崩溃自愈、开机自启。</p>
+  <p style="margin-top:12px">质量保障：<b>16 项单元测试</b>覆盖周次换算、提醒窗口、导入回写、多用户隔离、HTTP 对话、成绩分析等；部署用 systemd（Restart=always），崩溃自愈、开机自启。</p>
 </section>
 
 <!-- 12 上线运行 -->
@@ -382,7 +383,7 @@
   <span class="time">约 15 秒</span>
   <div class="kicker">上线运行</div>
   <h2>公网可访问，随时检查</h2>
-  <p style="font-size:20px; margin-bottom:10px">试用地址：<b><a href="http://8.134.98.200:443/" style="color:var(--light)">http://8.134.98.200:443/</a></b>（测试机 443 端口，系统用户 + systemd 开机自启）</p>
+  <p style="font-size:20px; margin-bottom:10px">试用地址：<b><a href="http://8.134.98.200:8088/campus/" style="color:var(--light)">http://8.134.98.200:8088/campus/</a></b>（测试机，系统用户 + systemd 开机自启）</p>
   <div style="text-align:center"><img src="页面截图.png" alt="试用页面截图" style="max-width:94%; max-height:400px; border-radius:14px; box-shadow:0 12px 28px rgba(80,140,200,.22); border:1px solid rgba(255,255,255,.95);" /></div>
   <p class="small muted" style="margin-top:10px">体验路径：打开地址 → 点「登录」载入示例课表（或注册账号导入自己的课表）→ 问「明天有什么课」「最近有哪些考试」→ 切到课程问答选一门课问「这门课在讲什么」。</p>
 </section>
@@ -398,10 +399,88 @@
   </div>
 </section>
 
-<!-- 14 Q&A -->
+<!-- 14 冲刺分工与计划 -->
+<section class="slide">
+  <span class="time">约 20 秒</span>
+  <div class="kicker">Alpha 冲刺 · 分工与计划</div>
+  <h2>14 天冲刺：不堆功能，把质量证据做全</h2>
+  <table class="grid">
+    <tr><th>改进项</th><th>内容</th><th>负责人</th></tr>
+    <tr><td>I1 测试体系化</td><td>验收规则 R1～R6、A1～A4 逐条映射检查项；16 项用例回归 + 测试报告</td><td>杨富林 60% / 黎正阳 40%</td></tr>
+    <tr><td>I2 安全加固验证</td><td>密钥、会话、跨用户隔离、教务 Cookie 过滤逐项验证，无高危问题</td><td>杨富林、黎正阳交叉复核</td></tr>
+    <tr><td>I3 性能与可用性</td><td>50 并发冒烟全部成功（平均 40ms）；无密钥降级验证；公网 7×24 巡检</td><td>杨富林</td></tr>
+    <tr><td>I4 版本发布</td><td>semver 规范：v1.0.0 正式版、v1.1.0-alpha 预发布</td><td>杨富林</td></tr>
+    <tr><td>I5 文档与答辩</td><td>文档与实现逐项核对一致；冲刺日志、两篇博客、本 PPT</td><td>黎正阳</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:10px">取舍决策：后台管理 v1.1 推迟到答辩后按原型开发——冲刺优先打磨 v1.0 的质量证据，而不是赶新功能。</p>
+</section>
+
+<!-- 15 进度曲线与燃尽图 -->
+<section class="slide">
+  <span class="time">约 20 秒</span>
+  <div class="kicker">实际进度</div>
+  <h2>进度曲线与冲刺燃尽图</h2>
+  <svg viewBox="0 0 760 240" style="width:100%; max-height:210px" font-family="Segoe UI, PingFang SC, Microsoft YaHei">
+    <polyline points="30,190 210,150 390,90 570,40 720,22" fill="none" stroke="#4d92f0" stroke-width="3"/>
+    <g fill="#1d4e89" font-size="13">
+      <circle cx="30" cy="190" r="4" fill="#4d92f0"/><text x="30" y="214" text-anchor="middle">v0.1 调研</text>
+      <circle cx="210" cy="150" r="4" fill="#4d92f0"/><text x="210" y="214" text-anchor="middle">v0.2 工具层</text>
+      <circle cx="390" cy="90" r="4" fill="#4d92f0"/><text x="390" y="214" text-anchor="middle">v0.3 网页端</text>
+      <circle cx="570" cy="40" r="4" fill="#4d92f0"/><text x="570" y="214" text-anchor="middle">v1.0 上线</text>
+      <circle cx="720" cy="22" r="4" fill="#f2a93b"/><text x="720" y="214" text-anchor="middle">冲刺加固</text>
+    </g>
+    <text x="30" y="20" fill="#6d8eae" font-size="13">迭代进度曲线（累计完成度）</text>
+    <line x1="380" y1="10" x2="380" y2="230" stroke="#d6ebff" stroke-width="2"/>
+    <text x="430" y="20" fill="#6d8eae" font-size="13">冲刺燃尽图（剩余改进项）</text>
+    <g stroke="#d6ebff" stroke-width="2">
+      <line x1="430" y1="60" x2="730" y2="60"/><line x1="430" y1="110" x2="730" y2="110"/><line x1="430" y1="160" x2="730" y2="160"/>
+    </g>
+    <polyline points="430,35 730,190" fill="none" stroke="#b8d4f0" stroke-width="2" stroke-dasharray="6 5"/>
+    <polyline points="430,35 640,110 655,110 690,160 700,160 730,190" fill="none" stroke="#f2a93b" stroke-width="3"/>
+    <g fill="#1d4e89" font-size="12">
+      <circle cx="430" cy="35" r="4" fill="#f2a93b"/><text x="430" y="228" text-anchor="middle">D1</text>
+      <circle cx="640" cy="110" r="4" fill="#f2a93b"/><text x="640" y="228" text-anchor="middle">D7</text>
+      <circle cx="690" cy="160" r="4" fill="#f2a93b"/><text x="690" y="228" text-anchor="middle">D12</text>
+      <circle cx="730" cy="190" r="4" fill="#f2a93b"/><text x="730" y="228" text-anchor="middle">D14</text>
+    </g>
+    <text x="735" y="196" fill="#f2a93b" font-size="12" text-anchor="end">实际</text>
+    <text x="735" y="180" fill="#b8d4f0" font-size="12" text-anchor="end">计划</text>
+  </svg>
+  <p class="small muted">I1、I2 于 D7 完成，I3～I5 按计划在 D14 前收口；实际进度与计划基本重合，无延期。</p>
+</section>
+
+<!-- 16 测试评述 -->
+<section class="slide">
+  <span class="time">约 20 秒</span>
+  <div class="kicker">测试工作</div>
+  <h2>测试安排、工具与评述</h2>
+  <table class="grid">
+    <tr><th>级别</th><th>工具</th><th>结果</th></tr>
+    <tr><td>单元 + 接口回归</td><td>标准库 unittest（零依赖，与项目一致）</td><td>16 项用例 3.96s 全部通过；覆盖工具层、MCP、账号、教务导入、检索、完整 HTTP 对话</td></tr>
+    <tr><td>并发冒烟</td><td>tests/smoke_concurrency.py（50 并发对话）</td><td>50/50 成功，平均 40ms/请求；无密钥关键词路由路径下验证</td></tr>
+    <tr><td>安全自查</td><td>清单逐项核对 + 专项用例</td><td>密码 PBKDF2、HttpOnly 会话、跨用户隔离、教务 Cookie 过滤均通过，无高危问题</td></tr>
+    <tr><td>部署巡检</td><td>curl + systemd 检查</td><td>公网 HTTP 200；Restart=always 自愈；转发守护 timer 每 3 分钟自检</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:10px">评述：回归 4 秒跑完、可持续执行；全部测试在无密钥环境运行，等价于每次都在验证降级路径。不足：端到端自动化与 CI 尚未建立，已列入后续迭代。</p>
+</section>
+
+<!-- 17 成员体会 -->
+<section class="slide">
+  <span class="time">约 15 秒</span>
+  <div class="kicker">成员过程体会</div>
+  <h2>两个人各自的收获</h2>
+  <table class="grid">
+    <tr><th style="width:20%">成员</th><th>体会</th></tr>
+    <tr><td>杨富林<br/><span class="muted">60%</span></td><td>冲刺最正确的决定是把后台管理 v1.1 推迟、专心做质量证据——测试数据、并发数据、release 都是答辩现场可演示的硬证据。也学会了用 semver 让版本号替团队说实话。</td></tr>
+    <tr><td>黎正阳<br/><span class="muted">40%</span></td><td>带着验收规则清单逐条核对界面，才发现平时注意不到的边角问题；10 分钟站立会议「只说进展、障碍、计划」让 14 天节奏特别清晰，写总结几乎不用回忆。</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:10px">14 天站立会议全勤；所有验证项两人交叉复核、结论共同确认。</p>
+</section>
+
+<!-- 18 Q&A -->
 <section class="slide qna">
   <h1>谢谢，请老师提问</h1>
-  <div class="try">项目仓库：<a href="https://github.com/xiersg/campus-knowledge-agent">github.com/xiersg/campus-knowledge-agent</a><br/>试用地址：<a href="http://8.134.98.200:443/">http://8.134.98.200:443/</a></div>
+  <div class="try">项目仓库：<a href="https://github.com/xiersg/campus-knowledge-agent">github.com/xiersg/campus-knowledge-agent</a><br/>试用地址：<a href="http://8.134.98.200:8088/campus/">http://8.134.98.200:8088/campus/</a></div>
 </section>
 
 <script>
