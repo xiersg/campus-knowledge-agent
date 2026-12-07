@@ -141,7 +141,11 @@ class CampusTest(unittest.TestCase):
             ]
         )
         self.assertEqual(header, "JSESSIONID=abc")
-        self.assertTrue(find_browser().exists())
+        try:
+            browser = find_browser()
+        except ValueError:
+            self.skipTest("本机没有 Edge/Chrome，跳过浏览器定位检查")
+        self.assertTrue(browser.exists())
 
     def test_gdut_row_parser(self):
         courses = rows_to_courses(

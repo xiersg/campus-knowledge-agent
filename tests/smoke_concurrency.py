@@ -9,7 +9,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, r"D:\PythonProject\campus-knowledge-agent")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 os.environ["CAMPUS_DB_PATH"] = str(Path(tempfile.mkdtemp()) / "campus.db")
 os.environ["OPENAI_API_KEY"] = ""
 

@@ -1,0 +1,9 @@
+[Unit]
+Description=每天凌晨备份校园知识咨询数据库
+
+[Timer]
+OnCalendar=*-*-* 03:17:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

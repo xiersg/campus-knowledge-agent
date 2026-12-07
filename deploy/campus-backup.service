@@ -1,0 +1,13 @@
+[Unit]
+Description=校园知识咨询每日备份
+After=network.target
+
+[Service]
+Type=oneshot
+User=campusagent
+Group=campusagent
+WorkingDirectory=/opt/campus-knowledge-agent
+ExecStart=/usr/bin/python3 deploy/backup.py --keep 7
+
+[Install]
+WantedBy=multi-user.target

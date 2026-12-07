@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 单元测试与端到端测试
+        run: python -m unittest discover -s tests -v
+      - name: 并发冒烟
+        run: python tests/smoke_concurrency.py
+      - name: 备份脚本自检
+        run: |
+          export CAMPUS_DB_PATH=$(mktemp -d)/campus.db
+          python -c "from campus_agent.db import connect; connect().close()"
+          python deploy/backup.py --keep 2

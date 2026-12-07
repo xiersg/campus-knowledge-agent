@@ -1,5 +1,7 @@
 # 校园知识咨询
 
+[![CI](https://github.com/xiersg/campus-knowledge-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/xiersg/campus-knowledge-agent/actions/workflows/ci.yml)
+
 广东工业大学计科作业「构建一个能说会做的智能体」的本机与试用服务。导入课表后，可以用中文问课室、教师、教学内容和考试，按课程做知识问答，并从教务带入成绩。
 
 作业说明：<https://edu.cnblogs.com/campus/gdgy/Class56-Grade2024-CS/homework/16760>
@@ -34,8 +36,11 @@ python -m campus_agent
 
 ```powershell
 python -m campus_agent.cli --demo
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -v   # 17 项：16 项单元测试 + 1 项端到端测试
+python tests\smoke_concurrency.py          # 50 并发冒烟
 ```
+
+推送到 GitHub 后，`.github/workflows/ci.yml` 会在 Ubuntu 上自动跑全量测试、并发冒烟和备份脚本自检，无需本地依赖。
 
 复制 `.env.example` 为 `.env` 后填写模型密钥。没有密钥时，仍按问题调用真实工具回答，不会编造课室和分数。
 
@@ -97,8 +102,12 @@ campus_agent/memory.py         长期记忆
 campus_agent/mcp_server.py     MCP 工具进程
 campus_agent/web.py            本机网页
 campus_agent/static/index.html 页面
+tests/test_campus.py           单元测试（16 项）
+tests/test_e2e.py              端到端测试（真实进程 + TCP）
+tests/smoke_concurrency.py     并发冒烟脚本
 samples/schedule.json          示例学期
 deploy/                        测试机 systemd 单元
+deploy/backup.py               数据库每日备份脚本
 ```
 
 ## 测试机部署
@@ -108,3 +117,5 @@ deploy/                        测试机 systemd 单元
 点「打开学校登录页」会在你自己的浏览器里打开教务登录页。教务的会话 Cookie 带有 HttpOnly，网页不能读取另一个网站的 Cookie。登录后需要在教务页面的网络请求里复制 Cookie，再贴回来。程序跑在你自己的电脑上、并且本机有 Edge 或 Chrome 时，仍会尝试自动读取这一次登录的 Cookie。不保存教务密码。
 
 服务器上的 `.env` 单独放置，不进 Git。浏览器自动打开教务登录窗口只在本机可用。
+
+数据库开启 WAL 日志模式。`deploy/campus-backup.timer` 每天 03:17 执行 `deploy/backup.py`，把数据库备份到 `data/backups/`，保留最近 7 份；启用方式：`systemctl enable --now campus-backup.timer`。
